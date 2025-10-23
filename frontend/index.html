@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CIFAR-10 Classifier — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div>
+        <h1>CIFAR-10 Classifier</h1>
+        <p class="subtitle">Upload an image (or use your webcam) and get top predictions from the CNN model.</p>
+      </div>
+      <div class="header-actions">
+        <button id="darkToggle" class="btn small">🌙 Dark</button>
+        <button id="clearHistoryBtn" class="btn small ghost">Clear History</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="upload-card card">
+      <h2>Upload Image</h2>
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" accept="image/*" />
+        <p>Drag & drop an image here, or <button id="browseBtn" class="link-like">browse</button></p>
+        <small>Accepted: JPEG, PNG — best if ~32×32 for CIFAR likeness</small>
+      </div>
+
+      <div class="preview-area" id="previewArea" aria-live="polite">
+        <img id="previewImage" src="" alt="Preview" hidden />
+        <canvas id="webcamCanvas" hidden></canvas>
+        <div class="preview-controls">
+          <button id="predictBtn" class="btn primary" disabled>Predict</button>
+          <button id="useWebcamBtn" class="btn ghost">Use Webcam</button>
+          <button id="captureBtn" class="btn ghost" hidden>Capture</button>
+          <button id="clearBtn" class="btn ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="sample-images">
+        <h3>Sample images</h3>
+        <div class="samples">
+          <!-- Small thumbnails for quick testing -->
+          <img class="sample" src="samples/cat.png" alt="cat" />
+          <img class="sample" src="samples/dog.png" alt="dog" />
+          <img class="sample" src="samples/truck.png" alt="truck" />
+        </div>
+      </div>
+    </section>
+
+    <aside class="results-card card">
+      <h2>Prediction Results</h2>
+      <div id="spinner" class="spinner" hidden aria-hidden="true"></div>
+
+      <div id="results" class="results">
+        <div id="topResult" class="top-result" hidden>
+          <h3 id="predClass">—</h3>
+          <div class="confidence-row">
+            <div id="predConfidence" class="confidence">—</div>
+            <div id="confidencePct" class="confidence-pct">—%</div>
+          </div>
+        </div>
+
+        <div id="top3" class="top3"></div>
+
+        <div id="error" class="error" hidden></div>
+      </div>
+
+      <hr/>
+      <h3>History</h3>
+      <div id="history" class="history"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by Mariam — CIFAR classifier demo • <small>Use <code>/predict</code> endpoint at <code>http://127.0.0.1:8000/predict</code></small></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
